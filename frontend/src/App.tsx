@@ -13,6 +13,7 @@ import SignupPage from "./pages/SignupPage";
 import ProfilePage from "./pages/ProfilePage";
 import SkillsPage from "./pages/SkillsPage";
 import SettingsPage from "./pages/SettingsPage";
+import AssessmentPage from "./pages/AssessmentPage";
 
 function App() {
   return (
@@ -38,6 +39,10 @@ function App() {
               path="/dashboard"
               element={<DashboardPage />}
             />
+            <Route
+            path="/assessment"
+            element={<AssessmentPage />}
+          />
 
                       <Route
             path="/profile"

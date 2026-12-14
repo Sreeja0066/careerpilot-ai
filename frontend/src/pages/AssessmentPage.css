@@ -1,0 +1,732 @@
+/* =========================================
+   CAREERPILOT AI — ASSESSMENT PAGE
+   Compact, structured, viewport-fit layout
+   ========================================= */
+
+.assessment-page {
+  --assessment-bg: #faf9fa;
+  --assessment-surface: #ffffff;
+  --assessment-text: #242833;
+  --assessment-muted: #667085;
+  --assessment-border: #e1e5ec;
+  --assessment-primary: #3366cc;
+  --assessment-primary-hover: #2855b0;
+  --assessment-soft: #f1f4fa;
+  --assessment-selected: #edf3ff;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  box-sizing: border-box;
+  padding: 12px 28px 14px;
+  background: var(--assessment-bg);
+  color: var(--assessment-text);
+  font-family: Inter, "Segoe UI", sans-serif;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.assessment-page *,
+.assessment-page *::before,
+.assessment-page *::after {
+  box-sizing: border-box;
+}
+
+.assessment-page button,
+.assessment-page textarea {
+  font: inherit;
+}
+
+.assessment-page button {
+  cursor: pointer;
+}
+
+.assessment-page button:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+/* Center content */
+
+.assessment-page .assessment-container {
+  width: 100%;
+  max-width: 1050px;
+  min-width: 0;
+  margin: 0 auto;
+}
+
+/* Compact header — brand only, no Dashboard button */
+
+.assessment-page .assessment-header {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  margin: 0 0 12px;
+}
+
+.assessment-page .assessment-brand {
+  color: var(--assessment-muted);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  text-align: right;
+}
+
+/* Introduction */
+
+.assessment-page .assessment-intro {
+  margin: 0 0 14px;
+}
+
+.assessment-page .assessment-eyebrow {
+  display: inline-block;
+  margin-bottom: 4px;
+  color: var(--assessment-primary);
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: 1.4px;
+  line-height: 1.4;
+}
+
+.assessment-page .assessment-intro h1 {
+  margin: 0 0 5px;
+  color: var(--assessment-text);
+  font-family: "Noto Serif", Georgia, serif;
+  font-size: clamp(25px, 2.4vw, 30px);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.4px;
+}
+
+.assessment-page .assessment-intro > p {
+  max-width: 760px;
+  margin: 0;
+  color: var(--assessment-muted);
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.assessment-page .assessment-intro > p strong {
+  color: var(--assessment-text);
+  font-weight: 700;
+}
+
+.assessment-page .assessment-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px 18px;
+  margin-top: 9px;
+  color: var(--assessment-muted);
+  font-size: 11px;
+}
+
+.assessment-page .assessment-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.assessment-page .assessment-meta svg {
+  flex-shrink: 0;
+}
+
+/* Progress */
+
+.assessment-page .assessment-workspace {
+  width: 100%;
+  min-width: 0;
+}
+
+.assessment-page .assessment-progress-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 6px;
+  color: var(--assessment-text);
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.assessment-page .assessment-progress-heading span:last-child {
+  color: var(--assessment-muted);
+  font-weight: 500;
+  text-align: right;
+}
+
+.assessment-page .assessment-progress-track {
+  width: 100%;
+  height: 5px;
+  overflow: hidden;
+  margin: 0 0 10px;
+  border-radius: 999px;
+  background: var(--assessment-border);
+}
+
+.assessment-page .assessment-progress-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--assessment-primary);
+  transition: width 0.25s ease;
+}
+
+/* Question card */
+
+.assessment-page .assessment-question-card,
+.assessment-page .assessment-review {
+  width: 100%;
+  min-width: 0;
+  padding: 18px 20px;
+  border: 1px solid var(--assessment-border);
+  border-radius: 14px;
+  background: var(--assessment-surface);
+  color: var(--assessment-text);
+  box-shadow: 0 5px 20px rgb(0 0 0 / 8%);
+}
+
+.assessment-page .assessment-question-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin: 0 0 10px;
+}
+
+.assessment-page .assessment-skill-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: var(--assessment-soft);
+  color: var(--assessment-primary);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.assessment-page .assessment-difficulty {
+  color: var(--assessment-muted);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.assessment-page .assessment-question-card h2 {
+  margin: 0 0 8px;
+  color: var(--assessment-text);
+  font-family: "Noto Serif", Georgia, serif;
+  font-size: clamp(19px, 1.8vw, 23px);
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.2px;
+  overflow-wrap: anywhere;
+}
+
+.assessment-page .assessment-question-hint {
+  margin: 0 0 12px;
+  color: var(--assessment-muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* Multiple-choice options — always vertical */
+
+.assessment-page .assessment-options {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch;
+  gap: 7px;
+  width: 100%;
+  min-width: 0;
+}
+
+.assessment-page .assessment-option {
+  display: flex !important;
+  flex-direction: row;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  min-width: 0;
+  min-height: 40px;
+  padding: 6px 10px;
+  border: 1px solid var(--assessment-border);
+  border-radius: 10px;
+  background: var(--assessment-surface);
+  color: var(--assessment-text);
+  text-align: left;
+  font-size: 12px;
+  line-height: 1.4;
+  transition: border-color 0.18s ease, background 0.18s ease;
+}
+
+.assessment-page .assessment-option:hover {
+  border-color: var(--assessment-primary);
+  background: var(--assessment-soft);
+}
+
+.assessment-page .assessment-option.selected {
+  border-color: var(--assessment-primary);
+  background: var(--assessment-selected);
+  box-shadow: 0 0 0 1px var(--assessment-primary);
+}
+
+.assessment-page .assessment-option-letter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--assessment-border);
+  border-radius: 8px;
+  background: var(--assessment-soft);
+  color: var(--assessment-muted);
+  font-size: 11px;
+  font-weight: 750;
+}
+
+.assessment-page .assessment-option.selected .assessment-option-letter {
+  border-color: var(--assessment-primary);
+  background: var(--assessment-primary);
+  color: #ffffff;
+}
+
+.assessment-page .assessment-option > span:nth-child(2) {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.assessment-page .assessment-option-check {
+  flex: 0 0 auto;
+  color: var(--assessment-primary);
+}
+
+/* Written answers */
+
+.assessment-page .assessment-answer-textarea {
+  display: block;
+  width: 100%;
+  min-height: 90px;
+  padding: 11px 13px;
+  border: 1px solid var(--assessment-border);
+  border-radius: 10px;
+  outline: none;
+  resize: vertical;
+  background: var(--assessment-surface);
+  color: var(--assessment-text);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.assessment-page .assessment-answer-textarea::placeholder {
+  color: #9299a7;
+}
+
+.assessment-page .assessment-answer-textarea:focus {
+  border-color: var(--assessment-primary);
+  box-shadow: 0 0 0 3px rgb(51 102 204 / 12%);
+}
+
+/* Question footer */
+
+.assessment-page .assessment-question-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--assessment-border);
+  color: var(--assessment-muted);
+  font-size: 10px;
+}
+
+/* Navigation */
+
+.assessment-page .assessment-navigation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.assessment-page .assessment-primary-button,
+.assessment-page .assessment-secondary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 8px 14px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1.35;
+}
+
+.assessment-page .assessment-primary-button {
+  background: var(--assessment-primary);
+  color: #ffffff;
+}
+
+.assessment-page .assessment-primary-button:hover:not(:disabled) {
+  background: var(--assessment-primary-hover);
+}
+
+.assessment-page .assessment-secondary-button {
+  border-color: var(--assessment-border);
+  background: var(--assessment-surface);
+  color: var(--assessment-text);
+}
+
+.assessment-page .assessment-secondary-button:hover:not(:disabled) {
+  border-color: var(--assessment-primary);
+  background: var(--assessment-soft);
+}
+
+.assessment-page .assessment-footer-note {
+  margin: 7px 0 0;
+  color: var(--assessment-muted);
+  font-size: 10px;
+  line-height: 1.4;
+  text-align: center;
+}
+
+/* Review answers */
+
+.assessment-page .assessment-review h2 {
+  margin: 0 0 8px;
+  color: var(--assessment-text);
+  font-family: "Noto Serif", Georgia, serif;
+  font-size: 24px;
+}
+
+.assessment-page .assessment-review > p:not(.assessment-notice) {
+  margin: 0 0 16px;
+  color: var(--assessment-muted);
+}
+
+.assessment-page .assessment-review-row {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  margin-bottom: 7px;
+  padding: 10px 12px;
+  border: 1px solid var(--assessment-border);
+  border-radius: 10px;
+  background: var(--assessment-surface);
+  color: var(--assessment-text);
+  text-align: left;
+}
+
+.assessment-page .assessment-review-row:hover {
+  border-color: var(--assessment-primary);
+  background: var(--assessment-soft);
+}
+
+.assessment-page .assessment-review-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: var(--assessment-soft);
+  color: var(--assessment-primary);
+  font-weight: 750;
+}
+
+.assessment-page .assessment-review-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.assessment-page .assessment-review-text strong {
+  color: var(--assessment-text);
+  font-size: 12px;
+}
+
+.assessment-page .assessment-review-text > span {
+  color: var(--assessment-muted);
+  font-size: 11px;
+}
+
+.assessment-page .assessment-notice {
+  margin: 14px 0;
+  padding: 11px 13px;
+  border-left: 3px solid var(--assessment-primary);
+  border-radius: 4px 8px 8px 4px;
+  background: var(--assessment-soft);
+  color: var(--assessment-muted);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+/* Loading and error states */
+
+.assessment-page .assessment-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 50vh;
+  padding: 24px 16px;
+  text-align: center;
+}
+
+.assessment-page .assessment-state h2 {
+  margin: 14px 0 8px;
+  color: var(--assessment-text);
+  font-family: "Noto Serif", Georgia, serif;
+  font-size: 23px;
+}
+
+.assessment-page .assessment-state p {
+  max-width: 500px;
+  margin: 0 0 18px;
+  color: var(--assessment-muted);
+}
+
+.assessment-page .assessment-spinner {
+  color: var(--assessment-primary);
+  animation: assessment-spin 1s linear infinite;
+}
+
+@keyframes assessment-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Dark theme */
+
+.dark .assessment-page,
+[data-theme="dark"] .assessment-page,
+.theme-dark .assessment-page {
+  --assessment-bg: #111318;
+  --assessment-surface: #1b1e25;
+  --assessment-text: #f0f2f7;
+  --assessment-muted: #aeb6c5;
+  --assessment-border: #343945;
+  --assessment-primary: #477cff;
+  --assessment-primary-hover: #3366cc;
+  --assessment-soft: #252b39;
+  --assessment-selected: #222f4c;
+}
+
+/* Desktop: reserve the viewport for the assessment.
+   The question card scrolls internally only if its content is too long. */
+
+@media (min-width: 900px) {
+  .assessment-page {
+    height: calc(100dvh - 62px);
+    min-height: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    padding: 10px 24px;
+  }
+
+  .assessment-page .assessment-container {
+    height: 100%;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .assessment-page .assessment-header {
+    flex: 0 0 auto;
+    min-height: 18px;
+    margin-bottom: 8px;
+  }
+
+  .assessment-page .assessment-intro {
+    flex: 0 0 auto;
+    margin-bottom: 10px;
+  }
+
+  .assessment-page .assessment-intro h1 {
+    font-size: 27px;
+  }
+
+  .assessment-page .assessment-workspace {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .assessment-page .assessment-progress-heading,
+  .assessment-page .assessment-progress-track {
+    flex-shrink: 0;
+  }
+
+  .assessment-page .assessment-question-card,
+  .assessment-page .assessment-review {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+
+  .assessment-page .assessment-navigation,
+  .assessment-page .assessment-footer-note {
+    flex-shrink: 0;
+  }
+}
+
+/* Short laptop screens */
+
+@media (min-width: 900px) and (max-height: 750px) {
+  .assessment-page {
+    padding-top: 6px;
+    padding-bottom: 7px;
+  }
+
+  .assessment-page .assessment-header {
+    margin-bottom: 5px;
+  }
+
+  .assessment-page .assessment-intro {
+    margin-bottom: 6px;
+  }
+
+  .assessment-page .assessment-intro .assessment-eyebrow {
+    margin-bottom: 2px;
+  }
+
+  .assessment-page .assessment-intro h1 {
+    font-size: 24px;
+  }
+
+  .assessment-page .assessment-meta {
+    margin-top: 5px;
+  }
+
+  .assessment-page .assessment-progress-track {
+    margin-bottom: 6px;
+  }
+
+  .assessment-page .assessment-question-card {
+    padding: 10px 14px;
+  }
+
+  .assessment-page .assessment-question-card h2 {
+    font-size: 18px;
+    line-height: 1.28;
+  }
+
+  .assessment-page .assessment-question-hint {
+    margin-bottom: 7px;
+  }
+
+  .assessment-page .assessment-options {
+    gap: 4px;
+  }
+
+  .assessment-page .assessment-option {
+    min-height: 33px;
+    padding: 3px 8px;
+  }
+
+  .assessment-page .assessment-option-letter {
+    flex-basis: 25px;
+    width: 25px;
+    height: 25px;
+  }
+
+  .assessment-page .assessment-question-footer {
+    margin-top: 6px;
+    padding-top: 5px;
+  }
+
+  .assessment-page .assessment-navigation {
+    margin-top: 6px;
+  }
+
+  .assessment-page .assessment-footer-note {
+    margin-top: 4px;
+  }
+}
+
+/* Mobile and tablet */
+
+@media (max-width: 899px) {
+  .assessment-page {
+    padding: 16px 16px 24px;
+  }
+
+  .assessment-page .assessment-intro h1 {
+    font-size: 28px;
+  }
+
+  .assessment-page .assessment-question-card,
+  .assessment-page .assessment-review {
+    padding: 16px;
+  }
+}
+
+@media (max-width: 600px) {
+  .assessment-page {
+    padding: 12px;
+  }
+
+  .assessment-page .assessment-header {
+    margin-bottom: 12px;
+  }
+
+  .assessment-page .assessment-intro {
+    margin-bottom: 16px;
+  }
+
+  .assessment-page .assessment-intro h1 {
+    font-size: 25px;
+  }
+
+  .assessment-page .assessment-meta {
+    gap: 7px 12px;
+  }
+
+  .assessment-page .assessment-question-card h2 {
+    font-size: 19px;
+  }
+
+  .assessment-page .assessment-question-footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .assessment-page .assessment-navigation {
+    gap: 8px;
+  }
+}
+/* Keep the two review buttons 2px apart */
+.assessment-page .assessment-review-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 2px;
+  margin-left: auto;
+  min-width: 0;
+}
+
+.assessment-page .assessment-review-actions button {
+  white-space: nowrap;
+}
+
+@media (max-width: 520px) {
+  .assessment-page .assessment-review-actions button {
+    padding-inline: 8px;
+    font-size: 10px;
+  }
+}

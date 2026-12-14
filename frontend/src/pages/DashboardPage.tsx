@@ -11,6 +11,7 @@ import {
   Target,
 } from "lucide-react";
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 type Profile = {
   full_name: string;
@@ -33,9 +34,11 @@ function getSkillIcon(skillName: string) {
 
   if (name.includes("python")) return Code2;
   if (name.includes("fastapi")) return BriefcaseBusiness;
+
   if (name.includes("sql") || name.includes("database")) {
     return Database;
   }
+
   if (
     name.includes("llm") ||
     name.includes("genai") ||
@@ -52,6 +55,8 @@ export default function DashboardPage() {
   const [skills, setSkills] = useState<Skill[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+
+  const navigate = useNavigate();
 
   useEffect(() => {
     const loadDashboard = async () => {
@@ -82,7 +87,7 @@ export default function DashboardPage() {
             .catch(() => null);
 
           throw new Error(
-            data?.detail || "Failed to load profile",
+            data?.detail || "Failed to load profile.",
           );
         }
 
@@ -92,7 +97,7 @@ export default function DashboardPage() {
             .catch(() => null);
 
           throw new Error(
-            data?.detail || "Failed to load skills",
+            data?.detail || "Failed to load skills.",
           );
         }
 
@@ -105,12 +110,12 @@ export default function DashboardPage() {
         setProfile(profileData);
         setSkills(skillsData);
       } catch (err) {
-        console.error(err);
+        console.error("Dashboard loading error:", err);
 
         setError(
           err instanceof Error
             ? err.message
-            : "Unable to load dashboard.",
+            : "Unable to load your dashboard.",
         );
       } finally {
         setLoading(false);
@@ -145,10 +150,7 @@ export default function DashboardPage() {
   return (
     <div className="dashboard-page">
       <div className="dashboard-container">
-
-        {/* =================================================
-            EDITORIAL MASTHEAD
-        ================================================= */}
+        {/* EDITORIAL MASTHEAD */}
 
         <header className="dashboard-masthead">
           <div className="dashboard-masthead-meta">
@@ -174,13 +176,9 @@ export default function DashboardPage() {
           </p>
         </header>
 
-
-        {/* =================================================
-            METRIC STRIP
-        ================================================= */}
+        {/* METRIC STRIP */}
 
         <section className="dashboard-metric-strip">
-
           <div className="dashboard-metric">
             <div className="dashboard-metric-top">
               <span>Target role</span>
@@ -191,9 +189,7 @@ export default function DashboardPage() {
               {profile?.target_role || "Not set"}
             </strong>
 
-            <small>
-              Your current career target
-            </small>
+            <small>Your current career target</small>
           </div>
 
           <div className="dashboard-metric">
@@ -206,9 +202,7 @@ export default function DashboardPage() {
               {profile?.experience_level || "Not set"}
             </strong>
 
-            <small>
-              Current experience level
-            </small>
+            <small>Current experience level</small>
           </div>
 
           <div className="dashboard-metric">
@@ -223,28 +217,19 @@ export default function DashboardPage() {
                 : "Not set"}
             </strong>
 
-            <small>
-              Your planned learning time
-            </small>
+            <small>Your planned learning time</small>
           </div>
-
         </section>
 
-
-        {/* =================================================
-            NEXT STEP
-        ================================================= */}
+        {/* NEXT STEP: ASSESSMENT */}
 
         <section className="dashboard-next-step">
-
           <div className="dashboard-next-step-content">
             <div className="dashboard-section-eyebrow">
               YOUR NEXT STEP
             </div>
 
-            <h2>
-              Complete your AI skill assessment
-            </h2>
+            <h2>Complete your AI skill assessment</h2>
 
             <p>
               Take the assessment to identify your
@@ -261,25 +246,19 @@ export default function DashboardPage() {
               <button
                 type="button"
                 className="dashboard-primary-action"
-                disabled
+                onClick={() => navigate("/assessment")}
               >
                 <span>Start Assessment</span>
                 <ArrowRight size={15} />
               </button>
             </div>
           </div>
-
         </section>
 
-
-        {/* =================================================
-            SKILLS
-        ================================================= */}
+        {/* CURRENT SKILLS */}
 
         <section className="dashboard-content-section">
-
           <div className="dashboard-section-heading">
-
             <div>
               <span className="dashboard-section-eyebrow">
                 YOUR SKILLS
@@ -288,8 +267,8 @@ export default function DashboardPage() {
               <h2>Current skills</h2>
 
               <p>
-                Skills you’ve added to your
-                CareerPilot profile.
+                Skills you’ve added to your CareerPilot
+                profile.
               </p>
             </div>
 
@@ -297,15 +276,12 @@ export default function DashboardPage() {
               {skills.length}{" "}
               {skills.length === 1 ? "skill" : "skills"}
             </span>
-
           </div>
 
           {displaySkills.length > 0 ? (
             <div className="dashboard-skill-list">
               {displaySkills.map((skill) => {
-                const Icon = getSkillIcon(
-                  skill.skill_name,
-                );
+                const Icon = getSkillIcon(skill.skill_name);
 
                 return (
                   <div
@@ -313,22 +289,17 @@ export default function DashboardPage() {
                     key={skill.id}
                   >
                     <div className="dashboard-skill-info">
-
                       <div className="dashboard-skill-icon">
                         <Icon size={16} />
                       </div>
 
                       <div className="dashboard-skill-copy">
-                        <strong>
-                          {skill.skill_name}
-                        </strong>
+                        <strong>{skill.skill_name}</strong>
 
                         <span>
-                          {skill.category ||
-                            "Career skill"}
+                          {skill.category || "Career skill"}
                         </span>
                       </div>
-
                     </div>
 
                     <span className="dashboard-skill-level">
@@ -350,25 +321,19 @@ export default function DashboardPage() {
               <button
                 type="button"
                 className="dashboard-text-action"
-                disabled
+                onClick={() => navigate("/skills")}
               >
                 Manage all skills
                 <ArrowRight size={14} />
               </button>
             </div>
           )}
-
         </section>
 
-
-        {/* =================================================
-            PROGRESS
-        ================================================= */}
+        {/* CAREER READINESS */}
 
         <section className="dashboard-content-section">
-
           <div className="dashboard-progress-header">
-
             <div>
               <span className="dashboard-section-eyebrow">
                 CAREER READINESS
@@ -385,7 +350,6 @@ export default function DashboardPage() {
             <strong className="dashboard-progress-value">
               68%
             </strong>
-
           </div>
 
           <div className="dashboard-progress-track">
@@ -396,7 +360,6 @@ export default function DashboardPage() {
           </div>
 
           <div className="dashboard-progress-list">
-
             <div className="dashboard-progress-row">
               <div>
                 <CheckCircle2 size={17} />
@@ -440,11 +403,8 @@ export default function DashboardPage() {
                 Pending
               </span>
             </div>
-
           </div>
-
         </section>
-
       </div>
     </div>
   );

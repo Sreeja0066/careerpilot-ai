@@ -1,5 +1,4 @@
 import logging
-from datetime import datetime, timezone
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException, status
@@ -21,6 +20,7 @@ from app.schemas.assessment import (
     AssessmentQuestionResponse,
 )
 from app.services.assessment_ai import (
+    ASSESSMENT_QUESTION_COUNT,
     AssessmentAIConfigurationError,
     AssessmentAIGenerationError,
     generate_assessment_questions,
@@ -37,7 +37,7 @@ router = APIRouter(
 def build_assessment_response(
     assessment: Assessment,
 ) -> AssessmentDetailResponse:
-    """Return public assessment fields without exposing rubrics."""
+    """Return public assessment fields without exposing private rubrics."""
 
     questions = [
         AssessmentQuestionResponse(
@@ -121,7 +121,7 @@ def start_assessment(
             detail="Add a target role to your profile first.",
         )
 
-    # Resume an existing assessment instead of creating duplicates.
+    # Find the user's latest unfinished assessment.
     existing = (
         db.query(Assessment)
         .options(
@@ -136,11 +136,14 @@ def start_assessment(
         .first()
     )
 
-    if existing and existing.items:
+    # Resume an assessment only if it has the required 10 questions.
+    if (
+        existing
+        and len(existing.items) == ASSESSMENT_QUESTION_COUNT
+    ):
         return build_assessment_response(existing)
 
-    # Retire an empty in-progress session if an earlier attempt
-    # was created without questions.
+    # Retire an old or incomplete assessment before generating a new one.
     if existing:
         existing.status = "cancelled"
         db.commit()
@@ -169,16 +172,25 @@ def start_assessment(
             experience_summary=profile.experience_summary,
             skills=skills_context,
         )
+
     except AssessmentAIConfigurationError as exc:
         raise HTTPException(
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
             detail=str(exc),
         ) from exc
+
     except AssessmentAIGenerationError as exc:
         raise HTTPException(
             status_code=status.HTTP_502_BAD_GATEWAY,
             detail=str(exc),
         ) from exc
+
+    # Additional safety check before storing the new assessment.
+    if len(generated.questions) != ASSESSMENT_QUESTION_COUNT:
+        raise HTTPException(
+            status_code=status.HTTP_502_BAD_GATEWAY,
+            detail="The generated assessment did not contain 10 questions.",
+        )
 
     assessment = Assessment(
         user_id=current_user.id,
@@ -195,6 +207,7 @@ def start_assessment(
             generated.questions,
             start=1,
         ):
+            # Keep expected answers and grading criteria private.
             private_rubric = {
                 "expected_answer": question.expected_answer,
                 "criteria": question.evaluation_rubric,
@@ -220,11 +233,13 @@ def start_assessment(
     except Exception as exc:
         db.rollback()
         logger.exception("Failed to persist assessment.")
+
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
             detail="Unable to save the generated assessment.",
         ) from exc
 
+    # Reload persisted data with the related collections.
     assessment = (
         db.query(Assessment)
         .options(
